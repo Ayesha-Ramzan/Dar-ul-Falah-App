@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Namaz Tracker — Preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- This line connects the CSS file to this HTML page -->
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="pattern"></div>
+  <div class="slideshow" id="slideshow">
+    <div class="slide active" id="slideMakkah"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-label" id="slideLabel">Al-Masjid al-Haram, Makkah</div>
+  </div>
+  <div class="header-inner">
+    <div>
+      <p class="appname" id="appname">دار الفلاح</p>
+      <p class="salam" id="salamText">Assalam-o-Alaikum</p>
+      <input type="text" id="childName" class="name-input" placeholder="Enter your name">
+      <p class="greeting" id="timeGreeting">Good Evening</p>
+      <div class="clock" id="clock">06:42:15 PM</div>
+    </div>
+    <div class="dates">
+      <div id="gregDate">Wed, 8 Jul 2026</div>
+      <div id="hijriDate">23 Muharram 1448</div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="nav">
+    <button class="active" id="navDaily">Daily</button>
+    <button id="navHistory">History</button>
+    <button id="navTasbeeh">Tasbeeh</button>
+    <button id="installBtn" class="install-btn" style="display:none;">📲 Install App</button>
+  </nav>
+</div>
+
+<main class="page">
+  <div class="view" id="dailyView">
+    <div class="section-head">
+      <h2 class="section-title">Today's prayers</h2>
+    </div>
+    <div class="prayer-list" id="prayerList"></div>
+
+    <h2 class="section-title">Did you read Quran today?</h2>
+    <div class="quran-options" id="quranOptions">
+      <div class="opt" data-val="1 Para">1 Para</div>
+      <div class="opt" data-val="Half Para">Half Para</div>
+      <div class="opt" data-val="Others">Others</div>
+      <div class="opt" data-val="Not yet">Not yet</div>
+    </div>
+    <input type="text" class="custom-input" id="customAmount" placeholder="e.g. 3 pages">
+
+    <h2 class="section-title">Dua</h2>
+    <div class="quran-options" id="duaOptions">
+      <div class="opt" data-val="Made Dua">Made Dua</div>
+      <div class="opt" data-val="Missed">Missed</div>
+      <div class="opt" data-val="Not yet">Not yet</div>
+    </div>
+
+    <div class="action-row">
+      <button class="save-btn" id="saveBtn">Save today's attendance</button>
+      <div class="whatsapp-box">
+        <label>Guardian's WhatsApp number</label>
+        <input type="text" placeholder="e.g. 923001234567" id="waNumber">
+        <button class="send-btn" id="sendBtn">Send report on WhatsApp</button>
+      </div>
+    </div>
+    <p class="note">Tap a prayer circle to cycle: not marked → done → missed. Try marking all five as done, plus Quran and Dua, to see the reward.</p>
+  </div>
+
+  <div class="view hidden" id="historyView">
+    <div class="section-head">
+      <h2 class="section-title">Tracking since 2 Jul 2026</h2>
+      <button class="clear-btn" id="clearHistoryBtn">Clear history</button>
+    </div>
+    <div class="history-list" id="historyList">
+      <div class="history-item">
+        <div class="top-row"><span class="day">Tue, 7 Jul</span><span class="score">6/6</span></div>
+        <div class="breakdown">Fajr ✓ Dhuhr ✓ Asr ✓ Maghrib ✓ Isha ✓ · Quran: 1 Para · Dua ✓</div>
+      </div>
+      <div class="history-item">
+        <div class="top-row"><span class="day">Mon, 6 Jul</span><span class="score">5/6</span></div>
+        <div class="breakdown">Fajr ✗ Dhuhr ✓ Asr ✓ Maghrib ✓ Isha ✓ · Quran: Half Para · Dua ✓</div>
+      </div>
+      <div class="history-item">
+        <div class="top-row"><span class="day">Sun, 5 Jul</span><span class="score">6/6</span></div>
+        <div class="breakdown">Fajr ✓ Dhuhr ✓ Asr ✓ Maghrib ✓ Isha ✓ · Quran: 3 pages · Dua ✓</div>
+      </div>
+    </div>
+    <div class="empty-state" id="historyEmpty">
+      <p>No history yet. Once you start saving daily attendance, your record will show up here.</p>
+    </div>
+  </div>
+
+  <div class="view hidden" id="tasbeehView">
+    <h2 class="section-title">Tasbeeh counter</h2>
+    <div class="dhikr-grid" id="dhikrGrid"></div>
+
+    <div class="target-row">
+      <span>Round target:</span>
+      <div class="target-opt selected" data-target="33">33</div>
+      <div class="target-opt" data-target="99">99</div>
+    </div>
+
+    <div class="counter-stage">
+      <div class="bead-ring" id="beadRing">
+        <div class="ring-arabic" id="ringArabic">الله أكبر</div>
+        <div class="ring-count" id="ringCount">0</div>
+        <div class="ring-sub" id="ringSub">Round 1 · 0/33</div>
+      </div>
+      <div class="bead-track" id="beadTrack"></div>
+      <div class="tasbeeh-actions">
+        <div class="reset-btn" id="resetTasbeehBtn">Reset this dhikr</div>
+        <div class="total-pill" id="totalPill">Total today: 0</div>
+      </div>
+    </div>
+    <p class="note">Tap the bead to count. Choose a dhikr above, pick a round length (33 or 99), and tap — the beads fill as you go and the round restarts once you reach the target.</p>
+  </div>
+</main>
+
+<div class="celebrate" id="celebrate">
+  <span class="sparkle" style="top:20%; left:15%;">✦</span>
+  <span class="sparkle" style="top:30%; right:18%; animation-delay:.5s;">✦</span>
+  <span class="sparkle" style="bottom:25%; left:22%; animation-delay:1s;">✦</span>
+  <span class="sparkle" style="bottom:35%; right:25%; animation-delay:1.5s;">✦</span>
+  <div class="star">✦</div>
+  <h3 id="celebrateTitle">Attendance saved</h3>
+  <div class="dua-arabic">رَبَّنَا تَقَبَّلْ مِنَّا</div>
+  <p id="celebrateText">Rabbana taqabbal minna — Our Lord, accept this from us. May Allah reward today's effort and make tomorrow easier.</p>
+  <button id="closeCelebrate">Continue</button>
+</div>
+
+<!-- This line connects the JS file to this HTML page. Placed at the end of body so the DOM exists before script.js runs -->
+<script src="script.js"></script>
+</body>
+</html>
