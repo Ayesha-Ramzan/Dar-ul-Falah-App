@@ -1,4 +1,4 @@
-# 🌙 Dar-ul-Falah
+#  Dar-ul-Falah
 
 > A beautifully designed, spiritual companion web application built to help you track your daily prayers, Quran recitation, and daily Adhkar (Dhikr).
 
@@ -6,19 +6,19 @@ Welcome to **Dar-ul-Falah**! This project is a modern, responsive, and installab
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
-- **🕌 Daily Prayer Tracking**: Effortlessly log your five daily prayers (Fajr, Dhuhr, Asr, Maghrib, Isha) with a simple tap interface (Pending → Done → Missed).
-- **📖 Quran Reading Log**: Keep a daily record of your Quran recitation progress (e.g., 1 Para, Half Para, Custom Pages).
-- **🤲 Daily Dua Tracking**: Ensure you never miss your daily supplications with a dedicated tracking section.
-- **📿 Digital Tasbeeh Counter**: A beautifully animated, interactive Tasbeeh counter featuring popular Adhkar (Allahu Akbar, Alhamdulillah, SubhanAllah, Astaghfirullah) with customizable round lengths (33 or 99).
-- **📊 Historical Analytics**: Review your past attendance and track your consistency over time in the dedicated History view.
-- **📱 Installable PWA**: Built with modern web standards, meaning you can install it directly to your phone or desktop home screen for a native app-like experience. Offline support included!
-- **💬 WhatsApp Reporting**: Generate a comprehensive daily summary report and send it instantly to a guardian or accountability partner via WhatsApp.
+- **Daily Prayer Tracking**: Effortlessly log your five daily prayers (Fajr, Dhuhr, Asr, Maghrib, Isha) with a simple tap interface (Pending → Done → Missed).
+- **Quran Reading Log**: Keep a daily record of your Quran recitation progress (e.g., 1 Para, Half Para, Custom Pages).
+- **Daily Dua Tracking**: Ensure you never miss your daily supplications with a dedicated tracking section.
+- **Digital Tasbeeh Counter**: A beautifully animated, interactive Tasbeeh counter featuring popular Adhkar (Allahu Akbar, Alhamdulillah, SubhanAllah, Astaghfirullah) with customizable round lengths (33 or 99).
+- **Historical Analytics**: Review your past attendance and track your consistency over time in the dedicated History view.
+- **Installable PWA**: Built with modern web standards, meaning you can install it directly to your phone or desktop home screen for a native app-like experience. Offline support included!
+- **WhatsApp Reporting**: Generate a comprehensive daily summary report and send it instantly to a guardian or accountability partner via WhatsApp.
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 - **HTML5**: Semantic structure.
 - **CSS3**: Custom vanilla styling with glassmorphism effects, modern typography, and smooth micro-animations.
@@ -27,7 +27,7 @@ Welcome to **Dar-ul-Falah**! This project is a modern, responsive, and installab
 
 ---
 
-## 🚀 How to Run Locally
+##  How to Run Locally
 
 If you want to run this application on your local machine to test features or install the PWA, follow these steps:
 
@@ -42,7 +42,7 @@ If you want to run this application on your local machine to test features or in
 
 ---
 
-## 🤝 Contribution
+## Contribution
 
 Contributions, issues, and feature requests are welcome! Feel free to fork the repository and submit a pull request if you have ideas to make this spiritual tracker even better.
 
