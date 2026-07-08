@@ -1,4 +1,4 @@
-const CACHE_NAME = 'namaz-tracker-v1';
+const CACHE_NAME = 'dar-ul-falah-v1';
 const urlsToCache = [
   './',
   './index.html',

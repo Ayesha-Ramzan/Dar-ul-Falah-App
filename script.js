@@ -142,7 +142,7 @@ function buildReportText(){
   const duaSel = document.querySelector('#duaOptions .opt.selected');
   const duaVal = duaSel ? duaSel.dataset.val : 'Not marked';
 
-  return `Namaz Tracker Report\nName: ${name}\nDate: ${dateStr}\n\nPrayers:\n${prayerLines}\n\nQuran: ${quranVal}\nDua: ${duaVal}\n\nAlhamdulillah for the effort today!`;
+  return `Dar-ul-Falah Report\nName: ${name}\nDate: ${dateStr}\n\nPrayers:\n${prayerLines}\n\nQuran: ${quranVal}\nDua: ${duaVal}\n\nAlhamdulillah for the effort today!`;
 }
 
 let lastReport = '';

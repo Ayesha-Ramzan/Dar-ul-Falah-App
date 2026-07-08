@@ -1,6 +1,6 @@
 {
-  "name": "Namaz Tracker",
-  "short_name": "Namaz Tracker",
+  "name": "Dar-ul-Falah",
+  "short_name": "Dar-ul-Falah",
   "description": "Track your daily prayers, Quran reading, and dua",
   "start_url": "./index.html",
   "display": "standalone",
