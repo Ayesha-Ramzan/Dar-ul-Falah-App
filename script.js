@@ -117,11 +117,10 @@ Object.keys(navButtons).forEach(btnId=>{
       document.getElementById(id).classList.toggle('active', id===btnId);
       document.getElementById(navButtons[id]).classList.toggle('hidden', id!==btnId);
     });
+    if(btnId === 'navHistory'){
+      renderHistory();
+    }
   });
-});
-
-document.getElementById('saveBtn').addEventListener('click',()=>{
-  showCelebration('Attendance saved','Rabbana taqabbal minna — Our Lord, accept this from us. May Allah reward today\'s effort and make tomorrow easier.');
 });
 
 function buildReportText(){
@@ -142,7 +141,7 @@ function buildReportText(){
   const duaSel = document.querySelector('#duaOptions .opt.selected');
   const duaVal = duaSel ? duaSel.dataset.val : 'Not marked';
 
-  return `Dar-ul-Falah Report\nName: ${name}\nDate: ${dateStr}\n\nPrayers:\n${prayerLines}\n\nQuran: ${quranVal}\nDua: ${duaVal}\n\nAlhamdulillah for the effort today!`;
+  return `Namaz Tracker Report\nName: ${name}\nDate: ${dateStr}\n\nPrayers:\n${prayerLines}\n\nQuran: ${quranVal}\nDua: ${duaVal}\n\nAlhamdulillah for the effort today!`;
 }
 
 let lastReport = '';
@@ -160,9 +159,92 @@ document.getElementById('sendBtn').addEventListener('click',()=>{
 document.getElementById('clearHistoryBtn').addEventListener('click',()=>{
   const ok = window.confirm('Clear all saved history? This cannot be undone.');
   if(!ok) return;
-  document.getElementById('historyList').innerHTML = '';
-  document.getElementById('historyList').style.display = 'none';
-  document.getElementById('historyEmpty').style.display = 'flex';
+  localStorage.removeItem('namazHistory');
+  renderHistory();
+});
+
+/* ---------- History Management ---------- */
+function getHistory(){
+  try{
+    const saved = localStorage.getItem('namazHistory');
+    return saved ? JSON.parse(saved) : [];
+  }catch(e){
+    return [];
+  }
+}
+
+function saveHistory(history){
+  localStorage.setItem('namazHistory', JSON.stringify(history));
+}
+
+function renderHistory(){
+  const historyList = document.getElementById('historyList');
+  const historyEmpty = document.getElementById('historyEmpty');
+  const history = getHistory();
+  
+  historyList.innerHTML = '';
+  
+  if(history.length === 0){
+    historyList.style.display = 'none';
+    historyEmpty.style.display = 'flex';
+    return;
+  }
+  
+  historyList.style.display = 'grid';
+  historyEmpty.style.display = 'none';
+  
+  history.forEach(item => {
+    const historyItem = document.createElement('div');
+    historyItem.className = 'history-item';
+    historyItem.innerHTML = `
+      <div class="top-row"><span class="day">${item.date}</span><span class="score">${item.score}</span></div>
+      <div class="breakdown">${item.breakdown}</div>
+    `;
+    historyList.appendChild(historyItem);
+  });
+}
+
+document.getElementById('saveBtn').addEventListener('click',()=>{
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'});
+  
+  const stateLabel = {pending:'', done:'✓', missed:'✗'};
+  const prayerParts = [...document.querySelectorAll('.prayer-card')].map(card=>{
+    const pname = card.querySelector('.prayer-name').textContent;
+    const state = card.querySelector('.check').dataset.state;
+    return `${pname} ${stateLabel[state]}`;
+  });
+  
+  const quranSel = document.querySelector('#quranOptions .opt.selected');
+  let quranVal = quranSel ? quranSel.dataset.val : 'Not marked';
+  if(quranVal === 'Others'){
+    const custom = document.getElementById('customAmount').value.trim();
+    if(custom) quranVal = custom;
+  }
+  
+  const duaSel = document.querySelector('#duaOptions .opt.selected');
+  const duaVal = duaSel ? duaSel.dataset.val : 'Not marked';
+  
+  const doneCount = [...document.querySelectorAll('.prayer-card .check')].filter(c=>c.dataset.state==='done').length;
+  let score = doneCount;
+  if(quranVal !== 'Not marked' && quranVal !== 'Not yet') score++;
+  if(duaVal === 'Made Dua') score++;
+  
+  let duaDisplay = '';
+  if(duaVal === 'Made Dua') duaDisplay = ' · Dua ✓';
+  else if(duaVal === 'Missed') duaDisplay = ' · Dua ✗';
+  
+  const historyItem = {
+    date: dateStr,
+    score: `${score}/6`,
+    breakdown: `${prayerParts.join(' ')} · Quran: ${quranVal}${duaDisplay}`
+  };
+  
+  const history = getHistory();
+  history.unshift(historyItem);
+  saveHistory(history);
+  
+  showCelebration('Attendance saved','Rabbana taqabbal minna — Our Lord, accept this from us. May Allah reward today\'s effort and make tomorrow easier.');
 });
 
 /* ---------- Tasbeeh counter ---------- */
@@ -172,8 +254,15 @@ const dhikrList = [
   {id:'tasbih', arabic:'سبحان الله', translit:'SubhanAllah', translation:'Glory be to Allah'},
   {id:'istighfar', arabic:'أستغفر الله', translit:'Astaghfirullah', translation:'I seek Allah\'s forgiveness'}
 ];
-const tasbeehState = {};
-dhikrList.forEach(d=> tasbeehState[d.id] = 0);
+let tasbeehState = {};
+try{
+  const saved = localStorage.getItem('tasbeehState');
+  if(saved) tasbeehState = JSON.parse(saved);
+}catch(e){}
+dhikrList.forEach(d=> {
+  if(!tasbeehState[d.id]) tasbeehState[d.id] = 0;
+});
+
 let activeDhikr = dhikrList[0].id;
 let targetCount = 33;
 
@@ -185,7 +274,7 @@ dhikrList.forEach(d=>{
   card.innerHTML = `
     <div class="dhikr-arabic">${d.arabic}</div>
     <div class="dhikr-translit">${d.translit}</div>
-    <div class="dhikr-count-mini" data-count-for="${d.id}">0 counted</div>`;
+    <div class="dhikr-count-mini" data-count-for="${d.id}">${tasbeehState[d.id]} counted</div>`;
   card.addEventListener('click',()=>{
     activeDhikr = d.id;
     document.querySelectorAll('.dhikr-card').forEach(c=>c.classList.toggle('active', c.dataset.id===activeDhikr));
@@ -229,6 +318,7 @@ function renderTasbeeh(){
 
 document.getElementById('beadRing').addEventListener('click',()=>{
   tasbeehState[activeDhikr] += 1;
+  localStorage.setItem('tasbeehState', JSON.stringify(tasbeehState));
   renderTasbeeh();
   const ring = document.getElementById('beadRing');
   ring.style.transform = 'scale(0.94)';
@@ -237,10 +327,109 @@ document.getElementById('beadRing').addEventListener('click',()=>{
 
 document.getElementById('resetTasbeehBtn').addEventListener('click',()=>{
   tasbeehState[activeDhikr] = 0;
+  localStorage.setItem('tasbeehState', JSON.stringify(tasbeehState));
   renderTasbeeh();
 });
 
 renderTasbeeh();
+
+/* ---------- Daily State Management ---------- */
+function getTodayString(){
+  const today = new Date();
+  return today.toDateString();
+}
+
+function saveDailyState(){
+  const state = {
+    date: getTodayString(),
+    prayers: [...document.querySelectorAll('.prayer-card .check')].map(c => c.dataset.state),
+    quranSelected: document.querySelector('#quranOptions .opt.selected')?.dataset.val || null,
+    customAmount: document.getElementById('customAmount').value,
+    duaSelected: document.querySelector('#duaOptions .opt.selected')?.dataset.val || null
+  };
+  localStorage.setItem('dailyState', JSON.stringify(state));
+}
+
+function loadDailyState(){
+  try{
+    const saved = localStorage.getItem('dailyState');
+    if(!saved) return null;
+    return JSON.parse(saved);
+  }catch(e){
+    return null;
+  }
+}
+
+function resetDailyForm(){
+  // Reset all prayers to pending
+  document.querySelectorAll('.prayer-card .check').forEach(c => {
+    c.dataset.state = 'pending';
+    c.classList.remove('done','missed');
+    c.textContent = '';
+  });
+  
+  // Reset Quran options
+  document.querySelectorAll('#quranOptions .opt').forEach(o => o.classList.remove('selected'));
+  document.getElementById('customAmount').value = '';
+  document.getElementById('customAmount').style.display = 'none';
+  
+  // Reset Dua options
+  document.querySelectorAll('#duaOptions .opt').forEach(o => o.classList.remove('selected'));
+  
+  // Save empty state
+  saveDailyState();
+}
+
+function checkAndResetDaily(){
+  const today = getTodayString();
+  const savedState = loadDailyState();
+  
+  if(savedState && savedState.date === today){
+    // Same day - restore state
+    if(savedState.prayers){
+      document.querySelectorAll('.prayer-card .check').forEach((c, i) => {
+        if(savedState.prayers[i]){
+          c.dataset.state = savedState.prayers[i];
+          c.classList.remove('done','missed');
+          if(savedState.prayers[i]==='done'){ c.classList.add('done'); c.textContent = '✓'; }
+          else if(savedState.prayers[i]==='missed'){ c.classList.add('missed'); c.textContent = '✕'; }
+        }
+      });
+    }
+    
+    if(savedState.quranSelected){
+      document.querySelectorAll('#quranOptions .opt').forEach(o => {
+        if(o.dataset.val === savedState.quranSelected){
+          o.classList.add('selected');
+        }
+      });
+      if(savedState.quranSelected === 'Others'){
+        document.getElementById('customAmount').style.display = 'block';
+        document.getElementById('customAmount').value = savedState.customAmount || '';
+      }
+    }
+    
+    if(savedState.duaSelected){
+      document.querySelectorAll('#duaOptions .opt').forEach(o => {
+        if(o.dataset.val === savedState.duaSelected){
+          o.classList.add('selected');
+        }
+      });
+    }
+  }else{
+    // New day - reset the form
+    resetDailyForm();
+  }
+}
+
+// Auto-save daily state whenever something changes
+document.querySelectorAll('.prayer-card .check, #quranOptions .opt, #duaOptions .opt, #customAmount').forEach(el => {
+  el.addEventListener('click', saveDailyState);
+  el.addEventListener('input', saveDailyState);
+});
+
+// Check and load daily state on startup
+checkAndResetDaily();
 
 /* ---------- Service Worker & Install App ---------- */
 let deferredPrompt;
@@ -260,21 +449,28 @@ if ('serviceWorker' in navigator) {
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
-  const installBtn = document.getElementById('installBtn');
-  installBtn.style.display = 'block';
 });
 
 document.getElementById('installBtn').addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice;
-  if (outcome === 'accepted') {
-    deferredPrompt = null;
-    document.getElementById('installBtn').style.display = 'none';
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      deferredPrompt = null;
+    }
+  } else {
+    if (navigator.standalone || window.matchMedia('(display-mode: standalone)').matches) {
+      alert('You already have the app installed!');
+    } else {
+      alert('To install this app:\n\n• On Chrome/Edge: Look for the install icon in the address bar\n• On Safari (iOS): Tap Share → Add to Home Screen\n• On Chrome (Android): Tap Menu → Install app');
+    }
   }
 });
 
 window.addEventListener('appinstalled', () => {
   deferredPrompt = null;
-  document.getElementById('installBtn').style.display = 'none';
 });
+
+/* ---------- Initialize History View ---------- */
+document.getElementById('historyEmpty').style.display = 'flex';
+document.getElementById('historyList').style.display = 'none';

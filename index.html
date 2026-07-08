@@ -38,7 +38,7 @@
     <button class="active" id="navDaily">Daily</button>
     <button id="navHistory">History</button>
     <button id="navTasbeeh">Tasbeeh</button>
-    <button id="installBtn" class="install-btn" style="display:none;">📲 Install App</button>
+    <button id="installBtn" class="install-btn">📲 Install App</button>
   </nav>
 </div>
 
@@ -78,23 +78,10 @@
 
   <div class="view hidden" id="historyView">
     <div class="section-head">
-      <h2 class="section-title">Tracking since 2 Jul 2026</h2>
+      <h2 class="section-title">Your Prayer History</h2>
       <button class="clear-btn" id="clearHistoryBtn">Clear history</button>
     </div>
-    <div class="history-list" id="historyList">
-      <div class="history-item">
-        <div class="top-row"><span class="day">Tue, 7 Jul</span><span class="score">6/6</span></div>
-        <div class="breakdown">Fajr ✓ Dhuhr ✓ Asr ✓ Maghrib ✓ Isha ✓ · Quran: 1 Para · Dua ✓</div>
-      </div>
-      <div class="history-item">
-        <div class="top-row"><span class="day">Mon, 6 Jul</span><span class="score">5/6</span></div>
-        <div class="breakdown">Fajr ✗ Dhuhr ✓ Asr ✓ Maghrib ✓ Isha ✓ · Quran: Half Para · Dua ✓</div>
-      </div>
-      <div class="history-item">
-        <div class="top-row"><span class="day">Sun, 5 Jul</span><span class="score">6/6</span></div>
-        <div class="breakdown">Fajr ✓ Dhuhr ✓ Asr ✓ Maghrib ✓ Isha ✓ · Quran: 3 pages · Dua ✓</div>
-      </div>
-    </div>
+    <div class="history-list" id="historyList"></div>
     <div class="empty-state" id="historyEmpty">
       <p>No history yet. Once you start saving daily attendance, your record will show up here.</p>
     </div>

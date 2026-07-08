@@ -116,6 +116,15 @@ body{
   font-size:13px !important;
   max-width:none !important;
   flex:0 0 auto !important;
+  font-weight:600 !important;
+  cursor:pointer !important;
+  transition:transform 0.15s ease !important;
+}
+.install-btn:hover{
+  transform:scale(1.05);
+}
+.install-btn:active{
+  transform:scale(0.98);
 }
 
 /* ---------- main content ---------- */
