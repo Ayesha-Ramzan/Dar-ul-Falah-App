@@ -4,6 +4,10 @@
 
 Welcome to **Dar-ul-Falah**! This project is a modern, responsive, and installable Progressive Web App (PWA) crafted to cultivate consistency in your spiritual routine. With an elegant user interface and intuitive design, it seamlessly integrates into your daily life.
 
+## Demo
+<img width="1600" height="900" alt="WhatsApp Image 2026-10-07 at 6 13 54 AM" src="https://github.com/user-attachments/assets/c5fbf7da-b9bc-4538-8787-b1d07045de53" />
+
+
 ---
 
 ##  Key Features
