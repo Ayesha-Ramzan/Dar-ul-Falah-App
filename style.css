@@ -146,15 +146,16 @@ h2.section-title{
 
 .prayer-list{
   display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(165px,1fr));
+  grid-template-columns:repeat(5, minmax(0,1fr));
   gap:14px;
 }
 .prayer-card{
-  display:flex; align-items:center; gap:14px;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  text-align:center;
   background:#fff;
   border:1px solid var(--sand-line);
   border-radius:18px 18px 12px 12px;
-  padding:18px 20px;
+  padding:18px 8px;
   position:relative;
 }
 .prayer-card::before{
@@ -171,7 +172,7 @@ h2.section-title{
   flex-shrink:0;
   border:1px solid var(--sand-line);
 }
-.prayer-info{ flex:1; }
+.prayer-info{ flex:1; white-space:nowrap; }
 .prayer-name{ font-weight:600; font-size:15px; }
 .prayer-time{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
 .check{
@@ -346,6 +347,7 @@ h2.section-title{
   .header-inner{ align-items:flex-start; }
   .dates{ text-align:left; }
   .prayer-list{ grid-template-columns:1fr; }
+  .prayer-card{ flex-direction:row; gap:14px; padding:18px 20px; text-align:left; }
   .action-row{ flex-direction:column; }
   .whatsapp-box{ max-width:none; }
   .bead-ring{ width:190px; height:190px; }
