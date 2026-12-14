@@ -1,6 +1,6 @@
 #  Dar-ul-Falah
 
-> A beautifully designed, spiritual companion web application built to help you track your daily prayers, Quran recitation, and daily Adhkar (Dhikr).
+ A beautifully designed, spiritual companion web application built to help you track your daily prayers, Quran recitation, and daily Adhkar (Dhikr).
 
 Welcome to **Dar-ul-Falah**! This project is a modern, responsive, and installable Progressive Web App (PWA) crafted to cultivate consistency in your spiritual routine. With an elegant user interface and intuitive design, it seamlessly integrates into your daily life.
 
